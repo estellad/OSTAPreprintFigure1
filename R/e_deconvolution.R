@@ -10,7 +10,9 @@ library(DropletUtils)
 library(BiocParallel)
 library(scran)
 library(scater)
+library(magick)
 library(pheatmap)
+library(scatterpie)
 
 # retrieve dataset from OSF repository
 id <- "Visium_HumanBreast_Janesick"
@@ -30,17 +32,8 @@ vis <- TENxVisium(
 rownames(vis) <- make.unique(rowData(vis)$Symbol)
 vis
 
-# Get raw image -----------------------------------------------------------
-# list.files(file.path(td, "outs", "spatial"))
-datapath <- file.path(td, "outs", "spatial")
-scalef <- rjson::fromJSON(file = file.path(datapath, "scalefactors_json.json"))
-image <- image_read(file.path(datapath, "tissue_lowres_image.png"))
-info <- image_info(image)
-
-vis$pxl_col_fulres <- spatialCoords(vis)[, 1]
-vis$pxl_row_fulres <- spatialCoords(vis)[, 2]
-vis$pxl_col_in_lowres <- vis$pxl_col_fulres * scalef$tissue_lowres_scalef
-vis$pxl_row_in_lowres <- spatialCoords(vis)[, 2] * scalef$tissue_lowres_scalef
+vis$pxl_col_in_lowres <- spatialCoords(vis)[, 1] * scaleFactors(vis)
+vis$pxl_row_in_lowres <- spatialCoords(vis)[, 2] * scaleFactors(vis)
 
 # Run decon ------------------------------------------------
 # retrieve dataset from OSF repo
@@ -104,33 +97,22 @@ location <- data.frame(x = vis$pxl_col_in_lowres,
 rownames(location) <- colnames(vis)
 colnames(location) <- c("x", "y")
 
-all.equal(rownames(ws_rctd), colnames(vis)) # remove 4 nas 
+# all.equal(rownames(ws_rctd), colnames(vis)) # remove 4 nas 
 
 data = cbind(ws_rctd, location); data <- data[!is.na(data$B), ]
 ct.select = colnames(ws_rctd)
 
-radius <- scalef$spot_diameter_fullres * scalef$tissue_lowres_scalef / 1.7
+radius <- 2
 
 p <- ggplot(data.frame(x = 0, y = 0), aes(x, y)) + 
   coord_fixed() + 
   geom_scatterpie(aes(x = y, y = x, r = radius), 
-                  data = data, cols = ct.select, color = NA) + # coord_fixed(ratio = 1*max(data$x)/max(data$y)) + 
+                  data = data, cols = ct.select, color = NA) + 
+  theme_void() + 
   scale_fill_manual(values = unname(pals::trubetskoy())) +
-  theme(plot.margin = margin(0.1, 0.1, 0.1, 0.1, "cm"),
-        panel.background = element_blank(),
-        plot.background = element_blank(),
-        panel.border = element_rect(colour = "grey89", fill=NA, size=0.5),
-        axis.text =element_blank(),
-        axis.ticks =element_blank(),
-        axis.title =element_blank(),
-        legend.title=element_text(size = 16,face="bold"),
-        legend.text=element_text(size = 15),
-        legend.key = element_rect(colour = "transparent", fill = "white"),
-        legend.key.size = unit(0.45, 'cm'),
-        strip.text = element_text(size = 16,face="bold"),
-        legend.position="right")+
-  guides(fill=guide_legend(title="Cell Type", ncol = 1)) + 
-  scale_y_reverse()
+  scale_y_reverse() + 
+  guides(fill=guide_legend(title="Cell Type", ncol = 1))
+
 p
 
 
