@@ -13,6 +13,7 @@ library(BiocParallel)
 library(DropletUtils)
 library(SpatialExperiment)
 library(SpatialExperimentIO)
+library(grid)
 # set parallelization
 bp <- MulticoreParam(4)
 # set seed for random number generation
@@ -30,11 +31,11 @@ unzip(pa, exdir=td)
   df <- data.frame(colData(spe), spatialCoords(spe))
   aes <- if (is.numeric(df[[col]])) {
     theme(
-      legend.key.height=unit(1, "lines"), 
-      legend.key.width=unit(0.5, "lines"))
+      legend.key.height=grid::unit(1, "lines"), 
+      legend.key.width=grid::unit(0.5, "lines"))
   } else {
     list(
-      theme(legend.key.size=unit(0, "lines")),
+      theme(legend.key.size=grid::unit(0, "lines")),
       guides(col=guide_legend(override.aes=list(alpha=1, size=2))))
   }
   ggplot(df, aes(y_centroid, x_centroid, col=.data[[col]])) +
@@ -142,13 +143,14 @@ table(sub$Level0 <- factor(lab[idx]))
 
 p <- .plt_xy(sub, "Level0") + 
   scale_color_manual(values=c("gold", "cyan", "magenta", "black")) +
-  scale_x_reverse() + scale_y_reverse()
+  scale_x_reverse() + scale_y_reverse() +
+  theme(legend.position = "none")
 p
 
 
-pdf(file.path("~Desktop/OSTAPreprintFigure1/subfigures", 
+pdf(file.path("~/Desktop/OSTAPreprintFigure1/subfigures", 
               "x_Xenium.pdf"), 
-    width = 5, height = 5)
+    width = 3.5, height = 3.5)
 p
 dev.off()
 

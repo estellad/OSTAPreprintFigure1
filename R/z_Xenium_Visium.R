@@ -86,9 +86,9 @@ p <- plotVisium(xem,
 p
 
 
-pdf(file.path("~Desktop/OSTAPreprintFigure1/subfigures", 
+pdf(file.path("~/Desktop/OSTAPreprintFigure1/subfigures", 
               "z_Xenium_Visium.pdf"), 
-    width = 5, height = 8)
+    width = 2, height = 3)
 p
 dev.off()
 

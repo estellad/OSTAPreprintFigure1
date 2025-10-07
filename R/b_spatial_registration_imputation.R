@@ -64,7 +64,7 @@ p <- ggplot() + coord_equal() + theme_void() +
 
 p
 
-pdf(file.path("~Desktop/OSTAPreprintFigure1/subfigures", 
+pdf(file.path("~/Desktop/OSTAPreprintFigure1/subfigures", 
               "b_spatial_registration_imputation.pdf"), 
     width = 8, height = 5)
 p

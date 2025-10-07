@@ -69,12 +69,13 @@ table(spe$Leiden <- factor(k$membership))
 # plot manually annotated reference labels
 p <- plotCoords(spe, annotate = "Leiden") +
   theme_void() + 
-  scale_color_manual(values=unname(pals::trubetskoy()))
+  scale_color_manual(values=unname(pals::trubetskoy())) +
+  theme(legend.position = "none")
 p
 
 
-pdf(file.path("~Desktop/OSTAPreprintFigure1/subfigures", 
+pdf(file.path("~/Desktop/OSTAPreprintFigure1/subfigures", 
               "u_Visium_CRC.pdf"), 
-    width = 3, height = 3)
+    width = 1.5, height = 1.5)
 p
 dev.off()

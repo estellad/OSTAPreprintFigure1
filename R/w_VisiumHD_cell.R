@@ -194,14 +194,15 @@ head(CD %>% select(Barcode, sum, log_sum, subsets_mt_percent))
 # Plot
 p <- plotSpatialFeature(vhdsub, features = "subsets_mt_percent", 
                          colGeometryName = "updatecellSeg") + 
-  ggtitle("% mitochondrial") +
+  ggtitle(NULL) +
   gradient_theme + 
-  scale_fill_gradientn(colors = pals::jet())
+  scale_fill_gradientn(colors = pals::jet()) + 
+  theme(legend.position = "none")
 p
 
 
-pdf(file.path("~Desktop/OSTAPreprintFigure1/subfigures", 
+pdf(file.path("~/Desktop/OSTAPreprintFigure1/subfigures", 
               "w_VisiumHD_cell.pdf"), 
-    width = 3, height = 3)
+    width = 1.3, height = 1.3)
 p
 dev.off()

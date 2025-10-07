@@ -99,13 +99,18 @@ mt <- grepl("^MT-", rownames(.vhd16))
 .vhd16 <- addPerCellQCMetrics(.vhd16, subsets=list(mt=mt))
 
 p <- plotCoords(.vhd16, annotate = "subsets_mt_percent", point_shape = 15) + 
-  scale_color_gradientn(colors = pals::jet())
+  theme_void() + 
+  scale_color_gradientn(colors = pals::jet()) +
+  theme(legend.position = "none", 
+        panel.border = element_blank()) + 
+  ggtitle(NULL)
+
 p
 
 
-pdf(file.path("~Desktop/OSTAPreprintFigure1/subfigures", 
+pdf(file.path("~/Desktop/OSTAPreprintFigure1/subfigures", 
               "v_VisiumHD_bin.pdf"), 
-    width = 3, height = 3)
+    width = 1.25, height = 1.25)
 p
 dev.off()
 
